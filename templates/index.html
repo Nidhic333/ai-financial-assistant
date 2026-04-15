@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Financial Assistant</title>
+</head>
+<body>
+
+<h1>📊 AI Financial Analyst</h1>
+
+<form method="POST">
+    <input type="text" name="symbol" placeholder="Enter Stock (AAPL)" required>
+    <button type="submit">Analyze</button>
+</form>
+
+{% if result %}
+    <h2>Analysis</h2>
+    <p>Average Price: {{ result.analysis.average_price }}</p>
+    <p>Latest Price: {{ result.analysis.latest_price }}</p>
+    <p>Trend: {{ result.analysis.trend }}</p>
+
+    <h2>Recommendation</h2>
+    <p>{{ result.recommendation }}</p>
+
+    <h2>AI Explanation</h2>
+    <p>{{ result.explanation }}</p>
+
+    <h2>📈 Price Graph</h2>
+    <img src="{{ result.graph }}" width="400">
+{% endif %}
+
+</body>
+</html>
